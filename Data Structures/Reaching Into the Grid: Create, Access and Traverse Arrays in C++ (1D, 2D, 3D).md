@@ -178,7 +178,7 @@ vector<vector<int>> g(n, vector<int>(m, 0));   // 3 rows, 4 columns, all 0
 
 Read it from the inside out: `vector<int>(m, 0)` is one row of `m` zeros, and `g(n, thatRow)` makes `n` copies of it.
 
-![Animation: building a 3 by 4 vector of vectors and assigning v[1][2] = 7](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/56.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20Trap.svg)
+![Animation: building a 3 by 4 vector of vectors and assigning v[1][2] = 7](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/55.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Build%20and%20Assign%20a%20Cell.svg)
 
 **The trap: `v(n)` makes the outer vector, but every row is empty.**
 
