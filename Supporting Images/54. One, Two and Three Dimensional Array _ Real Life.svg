@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Real-life examples of 2D and 3D arrays: cinema seats, spreadsheet, tile map, image pixels" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b3a" />
+      <stop offset="0.55" stop-color="#1a1446" />
+      <stop offset="1" stop-color="#0b2a2f" />
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+  </defs>
+  <rect width="900" height="480" rx="22" fill="url(#bg)" />
+  <text x="90" y="70" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="34" fill="#7fd8ff" opacity="0.25" text-anchor="middle">[ ]
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="34;42;34" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.16s" begin="0.0s" repeatCount="indefinite" />
+  </text>
+  <text x="800" y="80" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="30" fill="#ffd54a" opacity="0.25" text-anchor="middle">[ ][ ]
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.8s" begin="0.4s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="30;38;30" dur="3.8s" begin="0.4s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.9399999999999995s" begin="0.4s" repeatCount="indefinite" />
+  </text>
+  <text x="110" y="380" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" fill="#9dffb0" opacity="0.25" text-anchor="middle">.back()
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="4.1s" begin="0.8s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="26;34;26" dur="4.1s" begin="0.8s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="5.33s" begin="0.8s" repeatCount="indefinite" />
+  </text>
+  <text x="780" y="330" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" fill="#ff9ecb" opacity="0.25" text-anchor="middle">.front()
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.5s" begin="1.2000000000000002s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="24;32;24" dur="3.5s" begin="1.2000000000000002s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.55s" begin="1.2000000000000002s" repeatCount="indefinite" />
+  </text>
+  <text x="450.0" y="46" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="700" fill="#ffffff">Grids are everywhere</text>
+  <rect x="40" y="82" width="190" height="300" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#8fb4ff" stroke-opacity="0.35" />
+  <text x="135.0" y="114" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">Cinema seats</text>
+  <text x="135.0" y="356" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#9dffb0">seat[row][col]</text>
+  <rect x="65" y="130" width="140" height="10" rx="5" fill="#9fb3d9" />
+  <rect x="68" y="154" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="96" y="154" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="124" y="154" width="22" height="26" rx="6" fill="#e0605a" />
+  <rect x="152" y="154" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="180" y="154" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="68" y="194" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="96" y="194" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="124" y="194" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="152" y="194" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="180" y="194" width="22" height="26" rx="6" fill="#e0605a" />
+  <rect x="68" y="234" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="96" y="234" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="124" y="234" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="152" y="234" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="180" y="234" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="68" y="274" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="96" y="274" width="22" height="26" rx="6" fill="#e0605a" />
+  <rect x="124" y="274" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="152" y="274" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="180" y="274" width="22" height="26" rx="6" fill="#4a7bd0" />
+  <rect x="121" y="231" width="28" height="32" rx="6" fill="none" stroke="#ffd54a" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite" />
+  </rect>
+  <rect x="255" y="82" width="190" height="300" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#8fb4ff" stroke-opacity="0.35" />
+  <text x="350.0" y="114" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">Spreadsheet</text>
+  <text x="350.0" y="356" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#9dffb0">cell[r][c]</text>
+  <rect x="275" y="136" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="313" y="136" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="351" y="136" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="389" y="136" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="275" y="176" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="313" y="176" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="331" y="200" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">2</text>
+  <rect x="351" y="176" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="369" y="200" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">3</text>
+  <rect x="389" y="176" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="407" y="200" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">4</text>
+  <rect x="275" y="216" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="313" y="216" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="331" y="240" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">3</text>
+  <rect x="351" y="216" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="369" y="240" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">5</text>
+  <rect x="389" y="216" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="407" y="240" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">7</text>
+  <rect x="275" y="256" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="313" y="256" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="331" y="280" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">4</text>
+  <rect x="351" y="256" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="369" y="280" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">7</text>
+  <rect x="389" y="256" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="407" y="280" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">10</text>
+  <rect x="275" y="296" width="36" height="36" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="313" y="296" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="331" y="320" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">5</text>
+  <rect x="351" y="296" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="369" y="320" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">9</text>
+  <rect x="389" y="296" width="36" height="36" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="407" y="320" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#cfe0ff">3</text>
+  <rect x="351" y="256" width="36" height="36" rx="2" fill="none" stroke="#ffd54a" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite" />
+  </rect>
+  <rect x="470" y="82" width="190" height="300" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#8fb4ff" stroke-opacity="0.35" />
+  <text x="565.0" y="114" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">Game tile map</text>
+  <text x="565.0" y="356" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#9dffb0">tile[y][x]</text>
+  <rect x="492" y="136" width="27" height="38" rx="3" fill="#6b6b6b" />
+  <rect x="521" y="136" width="27" height="38" rx="3" fill="#2f6fb0" />
+  <rect x="550" y="136" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="579" y="136" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="608" y="136" width="27" height="38" rx="3" fill="#8b6b3a" />
+  <rect x="492" y="176" width="27" height="38" rx="3" fill="#8b6b3a" />
+  <rect x="521" y="176" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="550" y="176" width="27" height="38" rx="3" fill="#2f6fb0" />
+  <rect x="579" y="176" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="608" y="176" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="492" y="216" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="521" y="216" width="27" height="38" rx="3" fill="#8b6b3a" />
+  <rect x="550" y="216" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="579" y="216" width="27" height="38" rx="3" fill="#2f6fb0" />
+  <rect x="608" y="216" width="27" height="38" rx="3" fill="#6b6b6b" />
+  <rect x="492" y="256" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="521" y="256" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="550" y="256" width="27" height="38" rx="3" fill="#8b6b3a" />
+  <rect x="579" y="256" width="27" height="38" rx="3" fill="#6b6b6b" />
+  <rect x="608" y="256" width="27" height="38" rx="3" fill="#2f6fb0" />
+  <rect x="492" y="296" width="27" height="38" rx="3" fill="#2f6fb0" />
+  <rect x="521" y="296" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="550" y="296" width="27" height="38" rx="3" fill="#6b6b6b" />
+  <rect x="579" y="296" width="27" height="38" rx="3" fill="#8b6b3a" />
+  <rect x="608" y="296" width="27" height="38" rx="3" fill="#3d8f4f" />
+  <rect x="577" y="214" width="31" height="42" rx="3" fill="none" stroke="#ffd54a" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite" />
+  </rect>
+  <rect x="685" y="82" width="190" height="300" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#8fb4ff" stroke-opacity="0.35" />
+  <text x="780.0" y="114" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">Image pixels</text>
+  <text x="780.0" y="356" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#9dffb0">img[y][x][ch]</text>
+  <rect x="727" y="152" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="757" y="152" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="787" y="152" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="817" y="152" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="727" y="186" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="757" y="186" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="787" y="186" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="817" y="186" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="727" y="220" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="757" y="220" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="787" y="220" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="817" y="220" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="727" y="254" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="757" y="254" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="787" y="254" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="817" y="254" width="28" height="30" rx="3" fill="#e04848" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="720" y="146" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="750" y="146" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="780" y="146" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="810" y="146" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="720" y="180" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="750" y="180" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="780" y="180" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="810" y="180" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="720" y="214" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="750" y="214" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="780" y="214" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="810" y="214" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="720" y="248" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="750" y="248" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="780" y="248" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="810" y="248" width="28" height="30" rx="3" fill="#48c070" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="713" y="140" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="743" y="140" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="773" y="140" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="803" y="140" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="713" y="174" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="743" y="174" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="773" y="174" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="803" y="174" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="713" y="208" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="743" y="208" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="773" y="208" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="803" y="208" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="713" y="242" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="743" y="242" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="773" y="242" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="803" y="242" width="28" height="30" rx="3" fill="#4880e0" fill-opacity="0.85" stroke="#0b1530" stroke-opacity="0.6" />
+  <rect x="757" y="220" width="28" height="30" rx="3" fill="none" stroke="#ffffff" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite" />
+  </rect>
+  <text x="450.0" y="418" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="400" fill="#d6e2ff">1D: a row of seats | 2D: seats, sheets, boards | 3D: pixels with colour channels</text>
+  <g>
+    <path d="M622,423 L623.96,428.04 L629,430 L623.96,431.96 L622,437 L620.04,431.96 L615,430 L620.04,428.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.0s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 622 430;90 622 430" dur="4.4s" begin="0.0s" repeatCount="indefinite" />
+    </path>
+    <path d="M676,455 L677.4,458.6 L681,460 L677.4,461.4 L676,465 L674.6,461.4 L671,460 L674.6,458.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.6s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 676 460;90 676 460" dur="4.4s" begin="0.6s" repeatCount="indefinite" />
+    </path>
+    <path d="M752,420 L753.68,424.32 L758,426 L753.68,427.68 L752,432 L750.32,427.68 L746,426 L750.32,424.32 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 752 426;90 752 426" dur="4.4s" begin="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M818,453 L819.4,456.6 L823,458 L819.4,459.4 L818,463 L816.6,459.4 L813,458 L816.6,456.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.3s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 818 458;90 818 458" dur="4.4s" begin="0.3s" repeatCount="indefinite" />
+    </path>
+    <path d="M878,425 L879.96,430.04 L885,432 L879.96,433.96 L878,439 L876.04,433.96 L871,432 L876.04,430.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.5s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 878 432;90 878 432" dur="4.4s" begin="1.5s" repeatCount="indefinite" />
+    </path>
+    <path d="M582,448 L583.12,450.88 L586,452 L583.12,453.12 L582,456 L580.88,453.12 L578,452 L580.88,450.88 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.9s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 582 452;90 582 452" dur="4.4s" begin="0.9s" repeatCount="indefinite" />
+    </path>
+    <text x="872" y="456" text-anchor="end" font-family="'Segoe Script','Brush Script MT','Bradley Hand','Lucida Handwriting','Comic Sans MS',cursive" font-size="25" fill="#ffd54a" filter="url(#glow)">Ace_Azimuth_Aviator
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2.6s" repeatCount="indefinite" />
+    </text>
+  </g>
+</svg>

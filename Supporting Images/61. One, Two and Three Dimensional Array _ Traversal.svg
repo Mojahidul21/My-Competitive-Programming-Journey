@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Row by row and column by column traversal of a 3 by 4 grid" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b3a" />
+      <stop offset="0.55" stop-color="#1a1446" />
+      <stop offset="1" stop-color="#0b2a2f" />
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+  </defs>
+  <rect width="900" height="450" rx="22" fill="url(#bg)" />
+  <text x="90" y="70" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="34" fill="#7fd8ff" opacity="0.25" text-anchor="middle">[ ]
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="34;42;34" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.16s" begin="0.0s" repeatCount="indefinite" />
+  </text>
+  <text x="800" y="80" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="30" fill="#ffd54a" opacity="0.25" text-anchor="middle">[ ][ ]
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.8s" begin="0.4s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="30;38;30" dur="3.8s" begin="0.4s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.9399999999999995s" begin="0.4s" repeatCount="indefinite" />
+  </text>
+  <text x="110" y="380" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" fill="#9dffb0" opacity="0.25" text-anchor="middle">.back()
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="4.1s" begin="0.8s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="26;34;26" dur="4.1s" begin="0.8s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="5.33s" begin="0.8s" repeatCount="indefinite" />
+  </text>
+  <text x="780" y="330" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" fill="#ff9ecb" opacity="0.25" text-anchor="middle">.front()
+    <animate attributeName="opacity" values="0.08;0.45;0.08" dur="3.5s" begin="1.2000000000000002s" repeatCount="indefinite" />
+    <animate attributeName="font-size" values="24;32;24" dur="3.5s" begin="1.2000000000000002s" repeatCount="indefinite" />
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4.55s" begin="1.2000000000000002s" repeatCount="indefinite" />
+  </text>
+  <text x="450.0" y="46" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="700" fill="#ffffff">Two basic walks over the same grid</text>
+  <text x="254.0" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#ffd54a">Row by row</text>
+  <text x="254.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#9fb3d9">for i: for j: g[i][j]</text>
+  <rect x="122" y="126" width="264" height="202" rx="16" fill="none" stroke="#8fb4ff" stroke-opacity="0.35" stroke-dasharray="7 7" />
+  <rect x="133" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="195" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="257" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="319" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="133" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="195" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="257" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="319" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="133" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="195" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="257" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="319" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <g opacity="0">
+    <rect x="133" y="133" width="56" height="56" rx="9" fill="#1f83df" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="161.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">1</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0227;0.0455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="195" y="133" width="56" height="56" rx="9" fill="#1fafdf" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="223.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">2</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0727;0.0955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="257" y="133" width="56" height="56" rx="9" fill="#1fdadf" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="285.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">3</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1227;0.1455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="319" y="133" width="56" height="56" rx="9" fill="#1fdfb7" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="347.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">4</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1727;0.1955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="133" y="195" width="56" height="56" rx="9" fill="#1fdf8b" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="161.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">5</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2227;0.2455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="195" y="195" width="56" height="56" rx="9" fill="#1fdf5f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="223.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">6</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2727;0.2955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="257" y="195" width="56" height="56" rx="9" fill="#1fdf34" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="285.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">7</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3227;0.3455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="319" y="195" width="56" height="56" rx="9" fill="#37df1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="347.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">8</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3727;0.3955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="133" y="257" width="56" height="56" rx="9" fill="#63df1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="161.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">9</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4227;0.4455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="195" y="257" width="56" height="56" rx="9" fill="#8fdf1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="223.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">10</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4727;0.4955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="257" y="257" width="56" height="56" rx="9" fill="#badf1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="285.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">11</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5227;0.5455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="319" y="257" width="56" height="56" rx="9" fill="#dfd71f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="347.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5727;0.5955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <circle r="7" fill="#fff6c8" filter="url(#glow)" opacity="0">
+    <animateTransform attributeName="transform" type="translate" values="161.0 161.0;223.0 161.0;285.0 161.0;347.0 161.0;161.0 223.0;223.0 223.0;285.0 223.0;347.0 223.0;161.0 285.0;223.0 285.0;285.0 285.0;347.0 285.0" keyTimes="0.0455;0.0955;0.1455;0.1955;0.2455;0.2955;0.3455;0.3955;0.4455;0.4955;0.5455;0.5955" calcMode="discrete" dur="11s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0273;0.0455;0.6455;0.6636;1" dur="11s" repeatCount="indefinite" />
+  </circle>
+  <text x="644.0" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#ffd54a">Column by column</text>
+  <text x="644.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#9fb3d9">for j: for i: g[i][j]</text>
+  <rect x="512" y="126" width="264" height="202" rx="16" fill="none" stroke="#8fb4ff" stroke-opacity="0.35" stroke-dasharray="7 7" />
+  <rect x="523" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="585" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="647" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="709" y="133" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="523" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="585" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="647" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="709" y="195" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="523" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="585" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="647" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="709" y="257" width="56" height="56" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <g opacity="0">
+    <rect x="523" y="133" width="56" height="56" rx="9" fill="#1f83df" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="551.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">1</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0227;0.0455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="523" y="195" width="56" height="56" rx="9" fill="#1fafdf" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="551.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">2</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0727;0.0955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="523" y="257" width="56" height="56" rx="9" fill="#1fdadf" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="551.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">3</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1227;0.1455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="585" y="133" width="56" height="56" rx="9" fill="#1fdfb7" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="613.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">4</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1727;0.1955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="585" y="195" width="56" height="56" rx="9" fill="#1fdf8b" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="613.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">5</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2227;0.2455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="585" y="257" width="56" height="56" rx="9" fill="#1fdf5f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="613.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">6</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2727;0.2955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="647" y="133" width="56" height="56" rx="9" fill="#1fdf34" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="675.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">7</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3227;0.3455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="647" y="195" width="56" height="56" rx="9" fill="#37df1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="675.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">8</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3727;0.3955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="647" y="257" width="56" height="56" rx="9" fill="#63df1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="675.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">9</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4227;0.4455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="709" y="133" width="56" height="56" rx="9" fill="#8fdf1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="737.0" y="168.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">10</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4727;0.4955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="709" y="195" width="56" height="56" rx="9" fill="#badf1f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="737.0" y="230.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">11</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5227;0.5455;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="709" y="257" width="56" height="56" rx="9" fill="#dfd71f" stroke="#ffffff" stroke-opacity="0.5" />
+    <text x="737.0" y="292.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24.8" font-weight="700" fill="#ffffff">12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5727;0.5955;0.9273;0.95;1" dur="11s" repeatCount="indefinite" />
+  </g>
+  <circle r="7" fill="#fff6c8" filter="url(#glow)" opacity="0">
+    <animateTransform attributeName="transform" type="translate" values="551.0 161.0;551.0 223.0;551.0 285.0;613.0 161.0;613.0 223.0;613.0 285.0;675.0 161.0;675.0 223.0;675.0 285.0;737.0 161.0;737.0 223.0;737.0 285.0" keyTimes="0.0455;0.0955;0.1455;0.1955;0.2455;0.2955;0.3455;0.3955;0.4455;0.4955;0.5455;0.5955" calcMode="discrete" dur="11s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0273;0.0455;0.6455;0.6636;1" dur="11s" repeatCount="indefinite" />
+  </circle>
+  <text x="450.0" y="376" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="400" fill="#d6e2ff">Row by row is the default: each row sits together in memory</text>
+  <g>
+    <path d="M622,393 L623.96,398.04 L629,400 L623.96,401.96 L622,407 L620.04,401.96 L615,400 L620.04,398.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.0s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 622 400;90 622 400" dur="4.4s" begin="0.0s" repeatCount="indefinite" />
+    </path>
+    <path d="M676,425 L677.4,428.6 L681,430 L677.4,431.4 L676,435 L674.6,431.4 L671,430 L674.6,428.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.6s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 676 430;90 676 430" dur="4.4s" begin="0.6s" repeatCount="indefinite" />
+    </path>
+    <path d="M752,390 L753.68,394.32 L758,396 L753.68,397.68 L752,402 L750.32,397.68 L746,396 L750.32,394.32 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 752 396;90 752 396" dur="4.4s" begin="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M818,423 L819.4,426.6 L823,428 L819.4,429.4 L818,433 L816.6,429.4 L813,428 L816.6,426.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.3s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 818 428;90 818 428" dur="4.4s" begin="0.3s" repeatCount="indefinite" />
+    </path>
+    <path d="M878,395 L879.96,400.04 L885,402 L879.96,403.96 L878,409 L876.04,403.96 L871,402 L876.04,400.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.5s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 878 402;90 878 402" dur="4.4s" begin="1.5s" repeatCount="indefinite" />
+    </path>
+    <path d="M582,418 L583.12,420.88 L586,422 L583.12,423.12 L582,426 L580.88,423.12 L578,422 L580.88,420.88 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.9s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 582 422;90 582 422" dur="4.4s" begin="0.9s" repeatCount="indefinite" />
+    </path>
+    <text x="872" y="426" text-anchor="end" font-family="'Segoe Script','Brush Script MT','Bradley Hand','Lucida Handwriting','Comic Sans MS',cursive" font-size="25" fill="#ffd54a" filter="url(#glow)">Ace_Azimuth_Aviator
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2.6s" repeatCount="indefinite" />
+    </text>
+  </g>
+</svg>

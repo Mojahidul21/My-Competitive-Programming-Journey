@@ -1,0 +1,535 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Building the 2D prefix sum table P from A and answering three rectangle sums with four lookups each" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b3a" />
+      <stop offset="0.55" stop-color="#1a1446" />
+      <stop offset="1" stop-color="#0b2a2f" />
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+  </defs>
+  <rect width="900" height="560" rx="22" fill="url(#bg)" />
+  <text x="450.0" y="46" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#ffffff">2D prefix sums: build P once, then answer any rectangle in 4 lookups</text>
+  <text x="124.0" y="152" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">A  (the grid)</text>
+  <text x="362" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#ffd54a">P  (prefix sums)</text>
+  <text x="68.0" y="176" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">0</text>
+  <text x="124.0" y="176" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">1</text>
+  <text x="180.0" y="176" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">2</text>
+  <text x="24" y="219.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">0</text>
+  <text x="24" y="275.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">1</text>
+  <text x="24" y="331.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">2</text>
+  <text x="278.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">0</text>
+  <text x="334.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">1</text>
+  <text x="390.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">2</text>
+  <text x="446.0" y="120" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#7fd8ff">3</text>
+  <text x="234" y="163.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">0</text>
+  <text x="234" y="219.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">1</text>
+  <text x="234" y="275.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">2</text>
+  <text x="234" y="331.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="400" fill="#ffd54a">3</text>
+  <rect x="43" y="189" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="68.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">1</text>
+  <rect x="99" y="189" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="124.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">2</text>
+  <rect x="155" y="189" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="180.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">3</text>
+  <rect x="43" y="245" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="68.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">4</text>
+  <rect x="99" y="245" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="124.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">5</text>
+  <rect x="155" y="245" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="180.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">6</text>
+  <rect x="43" y="301" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="68.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">7</text>
+  <rect x="99" y="301" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="124.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">8</text>
+  <rect x="155" y="301" width="50" height="50" rx="9" fill="#2e4a8f" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <text x="180.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffffff">9</text>
+  <rect x="253" y="133" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="278.0" y="165.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="309" y="133" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="334.0" y="165.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="365" y="133" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="390.0" y="165.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="421" y="133" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="446.0" y="165.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="253" y="189" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="278.0" y="221.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="309" y="189" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="365" y="189" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="421" y="189" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="253" y="245" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="278.0" y="277.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="309" y="245" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="365" y="245" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="421" y="245" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="253" y="301" width="50" height="50" rx="9" fill="#0f3a44" stroke="#5fe0d0" stroke-opacity="0.8" stroke-dasharray="5 4" />
+  <text x="278.0" y="333.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="22" font-weight="700" fill="#7fe8dc">0</text>
+  <rect x="309" y="301" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="365" y="301" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <rect x="421" y="301" width="50" height="50" rx="9" fill="#1c2b5e" stroke="#8fb4ff" stroke-opacity="0.5" />
+  <g opacity="0">
+    <text x="362" y="384" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fe8dc">extra zero row and column</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0029;0.0086;0.0543;0.06;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="450.0" y="470" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#d6e2ff">P has one extra row and column of zeros, so P[0][j] and P[i][0] are always 0</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0029;0.0086;0.0543;0.06;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="128" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="17" font-weight="700" fill="#ffffff">P[i][j] = sum of the top-left block</text>
+    <text x="500" y="160" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7dff9a">  A[i-1][j-1]   the new cell</text>
+    <text x="500" y="186" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fd8ff">+ P[i-1][j]     block above</text>
+    <text x="500" y="212" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fd8ff">+ P[i][j-1]     block on the left</text>
+    <text x="500" y="238" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- P[i-1][j-1]   counted twice</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0514;0.0571;0.3786;0.3843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="450.0" y="470" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#ffd54a">Fill P one cell at a time: each cell adds the new number to the blocks already known</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0514;0.0571;0.3786;0.3843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="130" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="130" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="186" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0529;0.0571;0.0929;0.0971;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[1][1] = 1 + 0 + 0 - 0 = 1</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0529;0.0571;0.0929;0.0971;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="334.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">1</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0657;0.0714;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="96" y="186" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="130" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="130" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="186" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.0929;0.1286;0.1329;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[1][2] = 2 + 0 + 1 - 0 = 3</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.0929;0.1286;0.1329;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="390.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">3</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1014;0.1071;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="152" y="186" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="130" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="130" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="186" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1243;0.1286;0.1643;0.1686;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[1][3] = 3 + 0 + 3 - 0 = 6</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1243;0.1286;0.1643;0.1686;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="446.0" y="222.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">6</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1371;0.1429;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="242" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="186" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="242" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.1643;0.2;0.2043;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[2][1] = 4 + 1 + 0 - 0 = 5</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.1643;0.2;0.2043;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="334.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">5</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1729;0.1786;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="96" y="242" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="186" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="242" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1957;0.2;0.2357;0.24;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[2][2] = 5 + 3 + 5 - 1 = 12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1957;0.2;0.2357;0.24;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="390.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2086;0.2143;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="152" y="242" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="186" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="186" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="242" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2314;0.2357;0.2714;0.2757;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[2][3] = 6 + 6 + 12 - 3 = 21</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2314;0.2357;0.2714;0.2757;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="446.0" y="278.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">21</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2443;0.25;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="298" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="298" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="250" y="242" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="298" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2671;0.2714;0.3071;0.3114;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[3][1] = 7 + 5 + 0 - 0 = 12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2671;0.2714;0.3071;0.3114;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="334.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.28;0.2857;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="96" y="298" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="298" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="242" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="298" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3029;0.3071;0.3429;0.3471;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[3][2] = 8 + 12 + 12 - 5 = 27</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3029;0.3071;0.3429;0.3471;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="390.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">27</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3157;0.3214;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="152" y="298" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="298" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.45" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="362" y="242" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.45" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="298" width="56" height="56" rx="9" fill="#ffd54a" fill-opacity="0.55" stroke="#ffd54a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3386;0.3429;0.3871;0.3914;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="290" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="19" font-weight="700" fill="#ffd54a">P[3][3] = 9 + 21 + 27 - 12 = 45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3386;0.3429;0.3871;0.3914;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="446.0" y="334.0" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" fill="#ffd54a">45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3514;0.3571;0.9829;0.9886;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="128" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="700" fill="#ffffff">rect = P[r2+1][c2+1]  - P[r1][c2+1]</text>
+    <text x="500" y="150" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="15" font-weight="700" fill="#ffffff">       - P[r2+1][c1]  + P[r1][c1]</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3814;0.39;0.9671;0.9757;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="186" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="21" font-weight="700" fill="#ffd54a">rect(1, 1, 2, 2)</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="214" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#cfe0ff">= P[3][3] - P[1][3] - P[3][1] + P[1][1]</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="250" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fd8ff">+ whole block</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="231" width="380" height="26" rx="7" fill="#7fd8ff" fill-opacity="0.22" stroke="#7fd8ff" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3866;0.39;0.4243;0.4277;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="168" height="168" rx="10" fill="#7fd8ff" fill-opacity="0.34" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="298" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.5" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5614;0.5671;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7fd8ff">45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3866;0.39;0.4243;0.4277;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="276" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip above</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="257" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4209;0.4243;0.4586;0.462;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="168" height="56" rx="10" fill="#ff8a8a" fill-opacity="0.34" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="186" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4186;0.4243;0.5614;0.5671;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">45 - 6</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4209;0.4243;0.4586;0.462;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="302" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip on the left</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="283" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4551;0.4586;0.4929;0.4963;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="56" height="168" rx="10" fill="#ff8a8a" fill-opacity="0.34" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="298" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4529;0.4586;0.5614;0.5671;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">45 - 6 - 12</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4551;0.4586;0.4929;0.4963;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="328" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7dff9a">+ corner, removed twice</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="309" width="380" height="26" rx="7" fill="#7dff9a" fill-opacity="0.22" stroke="#7dff9a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4894;0.4929;0.5614;0.5649;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="56" height="56" rx="10" fill="#7dff9a" fill-opacity="0.34" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="186" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4871;0.4929;0.5614;0.5671;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7dff9a">45 - 6 - 12 + 1 = 28</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4894;0.4929;0.5614;0.5649;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="98" y="244" width="108" height="108" rx="10" fill="none" stroke="#ffd54a" stroke-width="4.5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5214;0.5271;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="412" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="18" font-weight="700" fill="#ffd54a">cells: 5 + 6 + 8 + 9 = 28</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5214;0.5271;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="450.0" y="470" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#ffd54a">rect(1, 1, 2, 2): the 2 x 2 block at the bottom right</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3843;0.39;0.5786;0.5843;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="186" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="21" font-weight="700" fill="#ffd54a">rect(0, 0, 2, 2)</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="214" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#cfe0ff">= P[3][3] - P[0][3] - P[3][0] + P[0][0]</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="250" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fd8ff">+ whole block</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="231" width="380" height="26" rx="7" fill="#7fd8ff" fill-opacity="0.22" stroke="#7fd8ff" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5809;0.5843;0.6186;0.622;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="168" height="168" rx="10" fill="#7fd8ff" fill-opacity="0.34" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="298" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.5" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7557;0.7614;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7fd8ff">45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5809;0.5843;0.6186;0.622;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="276" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip above</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="257" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6151;0.6186;0.6529;0.6563;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="418" y="130" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" stroke-dasharray="6 5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6129;0.6186;0.7557;0.7614;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">45 - 0</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6151;0.6186;0.6529;0.6563;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="302" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip on the left</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="283" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6494;0.6529;0.6871;0.6906;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="250" y="298" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" stroke-dasharray="6 5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6471;0.6529;0.7557;0.7614;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">45 - 0 - 0</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6494;0.6529;0.6871;0.6906;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="328" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7dff9a">+ corner, removed twice</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="309" width="380" height="26" rx="7" fill="#7dff9a" fill-opacity="0.22" stroke="#7dff9a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6837;0.6871;0.7557;0.7591;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="250" y="130" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" stroke-dasharray="6 5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6814;0.6871;0.7557;0.7614;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7dff9a">45 - 0 - 0 + 0 = 45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6837;0.6871;0.7557;0.7591;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="42" y="188" width="164" height="164" rx="10" fill="none" stroke="#ffd54a" stroke-width="4.5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7157;0.7214;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="412" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="18" font-weight="700" fill="#ffd54a">cells: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7157;0.7214;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="450.0" y="470" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#ffd54a">rect(0, 0, 2, 2): the whole grid. The zero border makes two terms 0</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5786;0.5843;0.7729;0.7786;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="186" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="21" font-weight="700" fill="#ffd54a">rect(0, 1, 1, 2)</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="214" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#cfe0ff">= P[2][3] - P[0][3] - P[2][1] + P[0][1]</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="250" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7fd8ff">+ whole block</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="231" width="380" height="26" rx="7" fill="#7fd8ff" fill-opacity="0.22" stroke="#7fd8ff" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7751;0.7786;0.8129;0.8163;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="168" height="112" rx="10" fill="#7fd8ff" fill-opacity="0.34" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <rect x="418" y="242" width="56" height="56" rx="9" fill="#7fd8ff" fill-opacity="0.5" stroke="#7fd8ff" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.95;0.9557;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7fd8ff">21</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7751;0.7786;0.8129;0.8163;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="276" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip above</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="257" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8094;0.8129;0.8471;0.8506;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="418" y="130" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" stroke-dasharray="6 5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8071;0.8129;0.95;0.9557;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">21 - 0</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8094;0.8129;0.8471;0.8506;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="302" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#ff8a8a">- strip on the left</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="283" width="380" height="26" rx="7" fill="#ff8a8a" fill-opacity="0.22" stroke="#ff8a8a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8437;0.8471;0.8814;0.8849;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="40" y="186" width="56" height="112" rx="10" fill="#ff8a8a" fill-opacity="0.34" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <rect x="306" y="242" width="56" height="56" rx="9" fill="#ff8a8a" fill-opacity="0.5" stroke="#ff8a8a" stroke-width="3" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8414;0.8471;0.95;0.9557;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#ff8a8a">21 - 0 - 5</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8437;0.8471;0.8814;0.8849;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="328" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16" font-weight="400" fill="#7dff9a">+ corner, removed twice</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="490" y="309" width="380" height="26" rx="7" fill="#7dff9a" fill-opacity="0.22" stroke="#7dff9a" stroke-opacity="0.8" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.878;0.8814;0.95;0.9534;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="306" y="130" width="56" height="56" rx="9" fill="#7dff9a" fill-opacity="0.5" stroke="#7dff9a" stroke-width="3" stroke-dasharray="6 5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8757;0.8814;0.95;0.9557;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="372" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="26" font-weight="700" fill="#7dff9a">21 - 0 - 5 + 0 = 16</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.878;0.8814;0.95;0.9534;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <rect x="98" y="188" width="108" height="108" rx="10" fill="none" stroke="#ffd54a" stroke-width="4.5" filter="url(#glow)" />
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.91;0.9157;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="500" y="412" text-anchor="start" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="18" font-weight="700" fill="#ffd54a">cells: 2 + 3 + 5 + 6 = 16</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.91;0.9157;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0">
+    <text x="450.0" y="470" text-anchor="middle" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" fill="#ffd54a">rect(0, 1, 1, 2): the top right block. The zeros help again</text>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7729;0.7786;0.9671;0.9729;1" dur="35s" repeatCount="indefinite" />
+  </g>
+  <g>
+    <path d="M622,503 L623.96,508.04 L629,510 L623.96,511.96 L622,517 L620.04,511.96 L615,510 L620.04,508.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.0s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 622 510;90 622 510" dur="4.4s" begin="0.0s" repeatCount="indefinite" />
+    </path>
+    <path d="M676,535 L677.4,538.6 L681,540 L677.4,541.4 L676,545 L674.6,541.4 L671,540 L674.6,538.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.6s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 676 540;90 676 540" dur="4.4s" begin="0.6s" repeatCount="indefinite" />
+    </path>
+    <path d="M752,500 L753.68,504.32 L758,506 L753.68,507.68 L752,512 L750.32,507.68 L746,506 L750.32,504.32 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 752 506;90 752 506" dur="4.4s" begin="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M818,533 L819.4,536.6 L823,538 L819.4,539.4 L818,543 L816.6,539.4 L813,538 L816.6,536.6 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.3s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 818 538;90 818 538" dur="4.4s" begin="0.3s" repeatCount="indefinite" />
+    </path>
+    <path d="M878,505 L879.96,510.04 L885,512 L879.96,513.96 L878,519 L876.04,513.96 L871,512 L876.04,510.04 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.5s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 878 512;90 878 512" dur="4.4s" begin="1.5s" repeatCount="indefinite" />
+    </path>
+    <path d="M582,528 L583.12,530.88 L586,532 L583.12,533.12 L582,536 L580.88,533.12 L578,532 L580.88,530.88 Z" fill="#fff6c8" opacity="0.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.9s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="0 582 532;90 582 532" dur="4.4s" begin="0.9s" repeatCount="indefinite" />
+    </path>
+    <text x="872" y="536" text-anchor="end" font-family="'Segoe Script','Brush Script MT','Bradley Hand','Lucida Handwriting','Comic Sans MS',cursive" font-size="25" fill="#ffd54a" filter="url(#glow)">Ace_Azimuth_Aviator
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2.6s" repeatCount="indefinite" />
+    </text>
+  </g>
+</svg>
