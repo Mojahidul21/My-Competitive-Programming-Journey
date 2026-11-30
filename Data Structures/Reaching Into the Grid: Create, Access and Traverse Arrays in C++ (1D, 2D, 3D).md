@@ -887,7 +887,7 @@ cout << dp.back().back();    // 10
 ```
 
 `dp[i-1][j]` and `dp[i][j-1]` are plain accesses, and the answer sits at `dp.back().back()`.  
-!(66. One, Two and Three Dimensional Array _ DP-Paths.svg)[link]
+![66. One, Two and Three Dimensional Array _ DP-Paths.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/66.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20DP-Paths.svg)
 
 ### 6.4 Index mapping classics: transpose and rotate
 
@@ -908,7 +908,7 @@ for(int i = 0; i < tn; ++i)
 
 Notice that the result grid is built with the **swapped** sizes: `tm` rows and `tn` columns.
 
-!(67. One, Two and Three Dimensional Array _ Transpose and Rotate.svg)[link]
+![67. One, Two and Three Dimensional Array _ Transpose and Rotate.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/67.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Transpose%20and%20Rotate.svg)
 
 ### 6.5 More places arrays appear
 
@@ -964,7 +964,7 @@ cout << v[(0 - 1 + n) % n][(0 - 1 + n) % n];   // 9, the cell "above-left" of (0
 cout << v[(2 + 1) % n][(2 + 1) % n];           // 1, the cell "below-right" of (2, 2)
 ```
 
-![68. One, Two and Three Dimensional Array _ Wrap-around.svg](link)
+![68. One, Two and Three Dimensional Array _ Wrap-around.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/68.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Wrap-around.svg)
 
 ### 7.4 Swap whole rows in O(1)
 
