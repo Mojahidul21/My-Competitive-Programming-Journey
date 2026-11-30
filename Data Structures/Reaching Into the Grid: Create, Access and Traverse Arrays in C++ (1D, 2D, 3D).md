@@ -576,7 +576,7 @@ for(const auto& row : g)
 ### 4.3 Neighbors with direction arrays
 
 Animation: visiting the four neighbors of cell (1,1) with dx and dy offsets, and the bounds check at cell (0,0)  
-!(62. One, Two and Three Dimensional Array _ Neighbors.svg)[link]  
+!(62. One, Two and Three Dimensional Array _ Neighbors.svg)(https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/62.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Neighbors.svg)  
 
 Instead of writing four copies of the same access, loop over offsets. This is how almost every grid problem looks at the cells around a cell:
 
