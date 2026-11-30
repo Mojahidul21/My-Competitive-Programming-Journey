@@ -641,7 +641,7 @@ while(top <= bot && l <= r){
 
 The two `if` guards stop the walk from repeating a row or column when the grid is thin.
 
-!(border only and flat)[link]  
+![64. One, Two and Three Dimensional Array _ Border and Flat.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/64.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Border%20and%20Flat.svg)  
 **Border only:**
 
 ```cpp
@@ -870,7 +870,7 @@ cout << rect(0, 1, 1, 2) << 'n';    // 16   (2 + 3 + 5 + 6)
 ```
 
 The extra row and column of zeros is a small cousin of the sentinel border in Part 7: it removes the `i - 1 < 0` edge cases.  
-!(65. One, Two and Three Dimensional Array _ 2D-Prefix-Sum.svg)[link]
+![65. One, Two and Three Dimensional Array _ 2D-Prefix-Sum.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/65.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%202D-Prefix-Sum.svg)
 
 ### 6.3 A DP table: counting paths
 
