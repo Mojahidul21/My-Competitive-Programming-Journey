@@ -491,12 +491,12 @@ int id = 7;
 cout << id / m << ' ' << id % m;      // 1 3   the row and the column of position 7
 ```
 Animation: encoding cell (1,2) to position 6 and decoding position 7 to cell (1,3)  
-!(59. One, Two and Three Dimensional Array _ Access _ Flat-2d.svg)[link]
+![59. One, Two and Three Dimensional Array _ Access _ Flat-2d.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/59.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Flat-2d.svg)
 
 For 3D with `R` rows and `C` columns per layer, cell `(i, j, k)` is at `(i * R + j) * C + k`. Check with `L = 2, R = 2, C = 3`: cell `(1, 0, 1)` is at `(1*2 + 0)*3 + 1 = 7`, which is the value `8` in `1..12`.  
 
 Animation: cell (1,0,1) of a 2 by 2 by 3 array is at position 7, which holds the value 8  
-!(60. One, Two and Three Dimensional Array _ Access _ Flat-3d.svg)[link]
+![60. One, Two and Three Dimensional Array _ Access _ Flat-3d.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/60.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Flat-3d.svg)
 
 ---
 
@@ -534,7 +534,7 @@ for(int i = ssize(a) - 1; i >= 0; --i) cout << a[i] << ' ';  // 4 9 2 8 5   back
 
 ### 4.2 Two dimensions: row by row (the default) and column by column
 
-![Animation: row by row and column by column traversal](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/59.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Flat-2d.svg)
+![Animation: row by row and column by column traversal](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/61.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Traversal.svg)
 
 ```cpp
 for(int i = 0; i < n; ++i)
