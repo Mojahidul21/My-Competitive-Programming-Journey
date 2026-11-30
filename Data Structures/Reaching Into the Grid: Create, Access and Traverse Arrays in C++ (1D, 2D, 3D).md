@@ -2,7 +2,10 @@
 
 # Reaching Into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)
 
-> **Chapter:** Data Structures  |  **Level:** Beginner → Advanced  |  **Language:** C++ (C++11 core, newer features are tagged)  |  **Topic:** Arrays, vectors, grids
+> **Chapter:** Data Structures
+> **Level:** Beginner → Advanced
+> **Language:** C++ (C++11 core, newer features are tagged)
+> **Topic:** Arrays, vectors, grids
 
 A 2D array is not a new kind of thing. It is a **1D array whose elements are 1D arrays**, and a 3D array is a 1D array of 2D arrays. Once that clicks, creating one, reaching into one and walking over one are all the same move repeated.
 
@@ -14,7 +17,12 @@ A 2D array is not a new kind of thing. It is a **1D array whose elements are 1D 
 >
 > **Not covered here:** raw pointers and pointer arithmetic, `std::mdspan`, `views::cartesian_product`, iterators over nested containers, sparse grids stored in a `map`, `bitset` grids, and **BFS / DFS on grids**. Grid BFS and DFS are a graph topic. Here, "traversal" means walking over cells with loops: rows, columns, diagonals, spirals.
 
-**Quick path:** only need to build a grid? Go to Part 2. Stuck on `v.back().back()`? Part 3. Need to loop over a grid? Part 4. Want `accumulate`, `sort`, `max_element`? Part 5. Want contest examples? Part 6.
+**Quick path:**  
+Only need to build a grid? Go to Part 2.  
+Stuck on `v.back().back()`? Part 3.  
+Need to loop over a grid? Part 4.  
+Want `accumulate`, `sort`, `max_element`? Part 5.  
+Want contest examples? Part 6.
 
 ## Table of Contents
 
