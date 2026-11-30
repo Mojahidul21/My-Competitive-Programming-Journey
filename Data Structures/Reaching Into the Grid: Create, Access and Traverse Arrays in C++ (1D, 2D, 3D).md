@@ -1,4 +1,4 @@
-![A monkey walks into the grid to reach the banana at v[1][1]](assets/array-access-hook.svg)  
+![A monkey walks into the grid to reach the banana at v[1][1]](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/53.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Hook.svg)  
 
 # Reaching Into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)
 
@@ -86,7 +86,7 @@ So `v[i]` is a whole row, and `v[i][j]` is one number. Every later part of this 
 
 ### Where do arrays live in real life?
 
-![Cinema seats, spreadsheet, game tile map and image pixels as arrays](assets/array-access-reallife.svg)
+![Cinema seats, spreadsheet, game tile map and image pixels as arrays](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/54.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Real%20Life.svg)
 
 | Real thing | Dimensions | Typical access |
 |---|---|---|
@@ -170,11 +170,11 @@ vector<vector<int>> g(n, vector<int>(m, 0));   // 3 rows, 4 columns, all 0
 
 Read it from the inside out: `vector<int>(m, 0)` is one row of `m` zeros, and `g(n, thatRow)` makes `n` copies of it.
 
-![Animation: building a 3 by 4 vector of vectors and assigning v[1][2] = 7](assets/array-access-build.svg)
+![Animation: building a 3 by 4 vector of vectors and assigning v[1][2] = 7](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/56.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20Trap.svg)
 
 **The trap: `v(n)` makes the outer vector, but every row is empty.**
 
-![Comparison of v(3), which leaves empty rows, and v(3, vector of 4 ints)](assets/array-access-trap.svg)
+![Comparison of v(3), which leaves empty rows, and v(3, vector of 4 ints)](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/56.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20Trap.svg)
 
 ```cpp
 vector<vector<int>> bad(n);                    // n rows, each of size 0
@@ -388,7 +388,7 @@ Read `v.back().back()` left to right as: *"the last row's last element."* Mixing
 
 #### Walkthrough: peeling `v.back().back()`
 
-![Animated walkthrough of v.back().back()](assets/array-access-walkthrough-2d.svg)
+![Animated walkthrough of v.back().back()](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/57.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Walkthrough-2d.svg)
 
 #### Rows are easy, columns are not
 
@@ -447,7 +447,7 @@ Same rule as before: **one peel per accessor**. The 3D case simply has one more 
 
 #### Walkthrough: peeling `c.back().front()[1]`
 
-![Animated walkthrough of c.back().front()[1]](assets/array-access-walkthrough-3d.svg)
+![Animated walkthrough of c.back().front()[1]](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/58.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Walkthrough-3d.svg)
 
 ### 3.4 Diagonals
 | Diagonal | Cells | Rule |
@@ -534,7 +534,7 @@ for(int i = ssize(a) - 1; i >= 0; --i) cout << a[i] << ' ';  // 4 9 2 8 5   back
 
 ### 4.2 Two dimensions: row by row (the default) and column by column
 
-![Animation: row by row and column by column traversal](assets/array-access-traversal.svg)
+![Animation: row by row and column by column traversal](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/59.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Flat-2d.svg)
 
 ```cpp
 for(int i = 0; i < n; ++i)
@@ -597,7 +597,7 @@ cout << sum;                                       // 2 + 7 + 10 + 5 = 24
 
 ### 4.4 Special patterns
 
-![Animation: snake, anti-diagonal and spiral orders](assets/array-access-patterns.svg)
+![Animation: snake, anti-diagonal and spiral orders](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/63.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Patterns.svg)
 
 **Snake (zigzag by rows):** even rows go left to right, odd rows go right to left.
 
