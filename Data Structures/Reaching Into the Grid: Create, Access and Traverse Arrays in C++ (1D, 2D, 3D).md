@@ -1,6 +1,6 @@
 ![A monkey walks into the grid to reach the banana at v[1][1]](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/53.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Hook.svg)  
 
-# Reaching Into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)
+# Reaching into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)
 
 > **Chapter:** Data Structures
 > **Level:** Beginner → Advanced
