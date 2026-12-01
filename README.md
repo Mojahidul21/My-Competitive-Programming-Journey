@@ -3,6 +3,7 @@
 ## 📚 Table of Contents
 
 > ### 📕 Books ![](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/16.%20Books%20_%20Bannaer%20Image.jpg)
+> - [A Complete Guide To Programming in C++ _ Ulla Kirch-Prinz & Peter Prinz](.../A%20Complete%20Guide%20To%20Programming%20in%20C%2B%2B%20_%20Ulla%20Kirch-Prinz%20%26%20Peter%20Prinz.pdf)
 > - [Competitive Programmer's Handbook](Books/Competitive%20Programmer%E2%80%99s%20Handbook.pdf)
 > - [Competitive Programming CP3 _ The New Lower Bound of Programming Contests.](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Books/Competitive%20Programming%203%20_%20The%20New%20Lower%20Bound%20of%20Programming%20Contests..pdf)
 > - [Competitive Programming CP4-Book1](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Books/Competitive%20Programming%20CP4-Book1.pdf)
