@@ -112,7 +112,7 @@ You cannot access or traverse what you built wrongly. Many "access" bugs actuall
 ### 2.1 Pick a container
 ![53. One, Two and Three Dimensional Array _ Hook_Remastered.svg](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/53.%20One%2C%20Two%20and%20Three%20Dimensional%20Array%20_%20Hook_Remastered.svg)  
 
-**Note:** Watch the full experience on the YouTube channel [Ace_Azimuth_Aviator](https://www.youtube.com/shorts/dlIFPDPQ8EY), complete with sound effects (SFX) and animation! 
+**Note:** Enjoy the clip above on my YouTube channel [Ace_Azimuth_Aviator](https://www.youtube.com/shorts/dlIFPDPQ8EY), - featuring SFX and animation! 
 
 ```mermaid
 flowchart TD
