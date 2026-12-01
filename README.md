@@ -16,7 +16,7 @@
 > - [The Algorithm Design _ 3e _ Skiena](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Books/The%20Algorithm%20Design%20_%203e%20_%20Skiena.pdf)
 
 
-> ### 🧱 Data Structures ![]()
+> ### 🧱 Data Structures ![](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/69.%20Data%20Structure%20Banner.svg)
 > - [Reaching Into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Data%20Structures/Reaching%20Into%20the%20Grid:%20Create,%20Access%20and%20Traverse%20Arrays%20in%20C++%20(1D,%202D,%203D).md)
 
 
