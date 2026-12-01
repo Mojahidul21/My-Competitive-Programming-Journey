@@ -2,7 +2,7 @@
 
 # Reaching into the Grid: Create, Access and Traverse Arrays in C++ (1D, 2D, 3D)
 
-> **Chapter:** Data Structures
+> - **Chapter:** Data Structures>
 > **Level:** Beginner → Advanced
 > **Language:** C++ (C++11 core, newer features are tagged)
 > **Topic:** Arrays, vectors, grids
