@@ -1,0 +1,1 @@
+[Link](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Data%20Structures/Reaching%20Into%20the%20Grid%3A%20Create%2C%20Access%20and%20Traverse%20Arrays%20in%20C%2B%2B%20(1D%2C%202D%2C%203D).md#61-group-a-sorted-list-into-rows-codeforces-2292b-grapefruit-juice-)
