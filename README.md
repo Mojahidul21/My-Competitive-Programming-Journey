@@ -98,6 +98,7 @@
 > - [Codeforces Round 1119 (Div. 3) — C. 101](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Upsolve/Codeforces/Codeforces%20Round%201119%20(Div.%203)/C.%20101.md)
 > - [Codeforces Round 1119 (Div. 3) — D. MEX Multiset](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Upsolve/Codeforces/Codeforces%20Round%201119%20(Div.%203)/D.%20MEX%20Multiset.md)
 > - [Codeforces Round 1122 (Div. 3) — C. AND, OR, Sort!](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Upsolve/Codeforces/Codeforces%20Round%201122%20(Div.%203)/C.%20AND%2C%20OR%2C%20Sort!.md)
+> - [Codeforces Round 1138 (Div. 3) — B. Grapefruit Juice](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Data%20Structures/Reaching%20Into%20the%20Grid%3A%20Create%2C%20Access%20and%20Traverse%20Arrays%20in%20C%2B%2B%20(1D%2C%202D%2C%203D).md#61-group-a-sorted-list-into-rows-codeforces-2292b-grapefruit-juice-)
 
 
 > ### 💻 C++ Syntax Strategies ![](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/21.%20cpp-syntax-strategies-banner.svg)
