@@ -154,7 +154,8 @@ Decide on paper first. Open the answer only after you commit.
 **No.** The answer is 1 + 2 + ... + 99999 = 4,999,950,000, more than double the `int` limit.
 </details>
 
-## The code
+## The code  
+([[Submission ID: 402063980](https://codeforces.com/contest/2295/submission/402063980))
 
 ```cpp
 #include<bits/stdc++.h>
