@@ -155,7 +155,7 @@ Decide on paper first. Open the answer only after you commit.
 </details>
 
 ## The code  
-([[Submission ID: 402063980](https://codeforces.com/contest/2295/submission/402063980))
+[Submission ID: 402063980](https://codeforces.com/contest/2295/submission/402063980)
 
 ```cpp
 #include<bits/stdc++.h>
