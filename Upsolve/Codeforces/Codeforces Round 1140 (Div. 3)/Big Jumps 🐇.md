@@ -1,9 +1,9 @@
 ![A rabbit leaping over a haystack](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/70.%20A%20rabbit%20leaping%20over%20a%20haystack.svg)
 # Big Jumps 🐇  
 
-> **Problem:** [Codeforces 2295D: Big Jumps](https://codeforces.com/contest/2295/problem/D)
-> **Round:** 1140 (Div. 3)
-> **Topics:** constructive thinking, pattern recognition, integer overflow
+> **Problem:** [Codeforces 2295D: Big Jumps](https://codeforces.com/contest/2295/problem/D)  
+> **Round:** 1140 (Div. 3)  
+> **Topics:** constructive thinking, pattern recognition, integer overflow  
 > **Complexity:** O(n) time, O(1) extra memory besides the string
 
 ## Contents
