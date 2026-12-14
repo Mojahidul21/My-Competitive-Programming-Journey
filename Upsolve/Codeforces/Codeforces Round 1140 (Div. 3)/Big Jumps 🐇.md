@@ -193,6 +193,7 @@ int main(){
 
 - `ans+=run++` does two jobs at once: it adds the **old** value, then increases it.
 - There is no `pow`, no `1<<i`, no coordinates. The giant numbers stay in the proof and never enter the program.
+![Giant numbers stay in the proof](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/74.%20Giant%20numbers%20stay%20in%20the%20proof.svg)
 
 ## The int trap
 
@@ -214,6 +215,7 @@ long long ans{};  // ✅ holds up to about 9.2 * 10^18
 > Signed overflow is undefined behaviour in C++. In practice the value often wraps around: a true total of 10,009,451,155 shows up as 1,419,516,563 (exactly 2 · 2³² less). It can look like a logic bug, because small tests still pass.
 
 **A ten-second habit:** before choosing a type, ask *"How many times do I add, and how big can each addition be?"*
+![The ten-second habit before choosing a type](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/75.%20The%20ten-second%20habit%20before%20choosing%20a%20type.svg)
 
 ## Lessons to carry forward
 
