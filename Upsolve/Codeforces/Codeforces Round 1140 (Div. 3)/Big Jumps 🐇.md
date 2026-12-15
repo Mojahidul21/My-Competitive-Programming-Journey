@@ -265,6 +265,6 @@ int main(){
 | TBA | dominance of powers of two |
 
   
-![76. Youtube Thumbnail 2295D](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/76.%20Youtube%20Thumbnail%202295D.png)> 🎬 **Enjoy the upsolve video:** [Watch it on YouTube](https://www.youtube.com/watch?v=XebNqoAPWbI)
+> 🎬 **Enjoy the upsolve video:** [Watch it on YouTube](https://www.youtube.com/watch?v=XebNqoAPWbI)![76. Youtube Thumbnail 2295D](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/76.%20Youtube%20Thumbnail%202295D.png)
 
 <p align="right">✍️ <b>Ace_Azimuth_Aviator</b></p>
