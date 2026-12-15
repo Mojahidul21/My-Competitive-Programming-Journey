@@ -4,8 +4,7 @@
 > **Problem:** [Codeforces 2295D: Big Jumps](https://codeforces.com/contest/2295/problem/D)  
 > **Round:** 1140 (Div. 3)  
 > **Topics:** constructive thinking, pattern recognition, integer overflow  
-> **Complexity:** O(n) time, O(1) extra memory besides the string  
-> 🎬 **Enjoy the upsolve video:** [Watch it on YouTube](https://www.youtube.com/watch?v=XebNqoAPWbI)
+> **Complexity:** O(n) time, O(1) extra memory besides the string
 
 ## Contents
 1. [The problem](#the-problem)
@@ -265,5 +264,7 @@ int main(){
 | TBA | run-length counting |
 | TBA | dominance of powers of two |
 
+  
+![76. Youtube Thumbnail 2295D](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/76.%20Youtube%20Thumbnail%202295D.png)> 🎬 **Enjoy the upsolve video:** [Watch it on YouTube](https://www.youtube.com/watch?v=XebNqoAPWbI)
 
 <p align="right">✍️ <b>Ace_Azimuth_Aviator</b></p>
