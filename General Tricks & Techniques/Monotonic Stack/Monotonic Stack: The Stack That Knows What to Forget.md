@@ -3,9 +3,9 @@
 > **Category:** Technique Article  
 > **Tags:** `stack`, `monotonic-stack`, `amortized-analysis`, `next-greater-element`, `histogram`  
 > **Difficulty to learn:** Medium  
-> **Prerequisites:** [Stacks](#stacks) (basic LIFO operations)  
+> **Prerequisites:** Stacks (basic LIFO operations)  
 > **Time complexity of the technique:** O(n)  
-> **Related entries:** [Amortized Analysis](#), [Two Pointers](#), [Sliding Window](#)
+> **Related entries:** `Amortized Analysis`, `Two Pointers`, `Sliding Window`
 
 ---
 
