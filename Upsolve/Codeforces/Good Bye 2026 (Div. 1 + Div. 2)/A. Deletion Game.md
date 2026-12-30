@@ -1,4 +1,5 @@
-![82. Deletion Game Banner.png](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/tree/main/Supporting%20Images)# Deletion Game 🧹
+![82. Deletion Game Banner.png](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/tree/main/Supporting%20Images)  
+# Deletion Game 🧹
 
 > **Problem:** [Codeforces 2301A: Deletion Game](https://codeforces.com/contest/2301/problem/A)  
 > **Round:** Good Bye 2026  
