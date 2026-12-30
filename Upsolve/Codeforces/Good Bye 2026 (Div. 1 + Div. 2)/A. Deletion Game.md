@@ -1,4 +1,4 @@
-![82. Deletion Game Banner.png](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/tree/main/Supporting%20Images)  
+![82. Deletion Game Banner.png](https://github.com/Mojahidul21/My-Competitive-Programming-Journey/blob/main/Supporting%20Images/82.%20Deletion%20Game%20Banner.png)  
 
 # Deletion Game 🧹
 
