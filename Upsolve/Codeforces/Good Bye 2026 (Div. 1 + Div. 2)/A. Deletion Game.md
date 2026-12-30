@@ -211,7 +211,7 @@ Try each one before opening the answer.
 
 <details><summary>Show answer</summary>
 
-**2.** `6 = 3+3`, then `9 = 3+6`. The descending order keeps `3` and `6` available when needed.
+**2.** `9 = 3+6`, then `6 = 3+3`. The descending order keeps `3` and `6` available when needed.
 </details>
 
 **Boss round.** Why would processing from smallest to largest be dangerous?
