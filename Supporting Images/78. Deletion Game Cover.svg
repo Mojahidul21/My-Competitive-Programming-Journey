@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" rx="28" fill="#f4f7fb"/>
+<rect x="58" y="55" width="1084" height="450" rx="26" fill="#fff" stroke="#d8e0eb" stroke-width="3"/>
+<text x="100" y="135" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#172b4d">DELETION GAME</text>
+<text x="103" y="180" font-family="Arial,sans-serif" font-size="24" fill="#52647a">Find the numbers that can be built from smaller ones.</text>
+<rect x="105" y="245" width="650" height="165" rx="18" fill="#edf2f8" stroke="#cbd5e1" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle">
+<rect x="135" y="292" width="95" height="70" rx="12" fill="#dbeafe"/><text x="182" y="339" fill="#1e40af">2</text>
+<rect x="255" y="292" width="95" height="70" rx="12" fill="#dbeafe"/><text x="302" y="339" fill="#1e40af">4</text>
+<rect x="375" y="292" width="95" height="70" rx="12" fill="#dbeafe"/><text x="422" y="339" fill="#1e40af">5</text>
+<rect x="495" y="292" width="95" height="70" rx="12" fill="#fee2e2"/><text x="542" y="339" fill="#b91c1c">7</text>
+<rect x="615" y="292" width="95" height="70" rx="12" fill="#fee2e2"/><text x="662" y="339" fill="#b91c1c">9</text>
+</g>
+<path d="M790 325h90m-20-18 20 18-20 18" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="915" y="245" width="180" height="165" rx="18" fill="#ecfdf5" stroke="#86efac" stroke-width="2"/>
+<text x="1005" y="310" font-family="Arial,sans-serif" font-size="24" text-anchor="middle" fill="#166534">MAXIMUM</text>
+<text x="1005" y="380" font-family="Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle" fill="#15803d">3</text>
+<text x="100" y="465" font-family="Arial,sans-serif" font-size="20" fill="#64748b">Greedy insight: check targets from largest to smallest.</text>
+</svg>

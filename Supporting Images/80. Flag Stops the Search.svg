@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" rx="24" fill="#f8fafc"/>
+<text x="60" y="70" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#172b4d">The flag ends the search for one target</text>
+<rect x="390" y="115" width="420" height="70" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+<text x="600" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#1e40af">Try a pair (j, k)</text>
+<path d="M600 185v45" stroke="#64748b" stroke-width="4"/>
+<path d="M600 230l-220 70M600 230l220 70" stroke="#64748b" stroke-width="4" fill="none"/>
+<rect x="145" y="300" width="360" height="85" rx="14" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>
+<text x="325" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#991b1b">No match</text>
+<text x="325" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#991b1b">Continue checking pairs</text>
+<rect x="695" y="300" width="360" height="85" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+<text x="875" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#166534">Match found</text>
+<text x="875" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#166534">ans++, flag = 0</text>
+<path d="M325 385v55h250M875 385v55h-250" stroke="#64748b" stroke-width="4" fill="none"/>
+<rect x="430" y="440" width="340" height="75" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+<text x="600" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#334155">Move to next target</text>
+<text x="600" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#64748b">flag is reset to 1 at the start of the next outer-loop iteration.</text>
+</svg>

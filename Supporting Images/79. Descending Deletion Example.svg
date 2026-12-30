@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<rect width="1200" height="520" rx="24" fill="#f8fafc"/>
+<text x="60" y="70" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#172b4d">Example: 2, 4, 5, 7, 9</text>
+<text x="60" y="112" font-family="Arial,sans-serif" font-size="21" fill="#52647a">Erase each target while its smaller building blocks are still present.</text>
+<g font-family="Arial,sans-serif">
+<rect x="60" y="160" width="1080" height="75" rx="14" fill="#eaf1fb"/>
+<text x="90" y="205" font-size="24" font-weight="700" fill="#1e3a8a">Start</text>
+<text x="300" y="207" font-size="30" fill="#172b4d">2</text><text x="410" y="207" font-size="30" fill="#172b4d">4</text><text x="520" y="207" font-size="30" fill="#172b4d">5</text><text x="630" y="207" font-size="30" fill="#172b4d">7</text><text x="740" y="207" font-size="30" fill="#172b4d">9</text>
+<text x="890" y="205" font-size="21" fill="#52647a">9 = 4 + 5</text>
+<path d="M740 220l0 25" stroke="#dc2626" stroke-width="3"/>
+<rect x="60" y="255" width="1080" height="65" rx="14" fill="#f1f5f9"/>
+<text x="90" y="296" font-size="24" font-weight="700" fill="#334155">After 9</text>
+<text x="300" y="298" font-size="30" fill="#172b4d">2</text><text x="410" y="298" font-size="30" fill="#172b4d">4</text><text x="520" y="298" font-size="30" fill="#172b4d">5</text><text x="630" y="298" font-size="30" fill="#172b4d">7</text><text x="740" y="298" font-size="30" fill="#94a3b8" text-decoration="line-through">9</text>
+<text x="890" y="296" font-size="21" fill="#52647a">7 = 2 + 5</text>
+<rect x="60" y="340" width="1080" height="65" rx="14" fill="#f1f5f9"/>
+<text x="90" y="381" font-size="24" font-weight="700" fill="#334155">After 7</text>
+<text x="300" y="383" font-size="30" fill="#172b4d">2</text><text x="410" y="383" font-size="30" fill="#172b4d">4</text><text x="520" y="383" font-size="30" fill="#172b4d">5</text><text x="630" y="383" font-size="30" fill="#94a3b8" text-decoration="line-through">7</text>
+<text x="740" y="383" font-size="30" fill="#94a3b8" text-decoration="line-through">9</text><text x="890" y="381" font-size="21" fill="#52647a">4 = 2 + 2</text>
+<rect x="60" y="425" width="1080" height="65" rx="14" fill="#ecfdf5"/>
+<text x="90" y="466" font-size="24" font-weight="700" fill="#166534">Finish</text>
+<text x="300" y="468" font-size="30" fill="#172b4d">2</text><text x="410" y="468" font-size="30" fill="#94a3b8" text-decoration="line-through">4</text><text x="520" y="468" font-size="30" fill="#172b4d">5</text>
+<text x="630" y="468" font-size="30" fill="#94a3b8" text-decoration="line-through">7</text><text x="740" y="468" font-size="30" fill="#94a3b8" text-decoration="line-through">9</text>
+<text x="890" y="466" font-size="21" font-weight="700" fill="#166534">3 erasures</text>
+</g></svg>
