@@ -197,7 +197,7 @@ Try each one before opening the answer.
 
 <details><summary>Show answer</summary>
 
-**3.** `6 = 3+3`, `8 = 2+6`, and `11 = 3+8`. Process them in that descending order.
+**3.** `11 = 3+8`, `8 = 2+6`, and `6 = 3+3`. Process them in that descending order.
 </details>
 
 **Round 3.** `1 4 5 7 8`
